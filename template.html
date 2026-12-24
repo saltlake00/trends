@@ -62,8 +62,13 @@ h2 { font-size: 26px; font-weight: 800; line-height: 1.35; }
 .track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-bottom: 10px; }
 .track img { width: 270px; height: 360px; flex: none; scroll-snap-align: start; border: 1px solid var(--line); border-radius: 10px; cursor: zoom-in; display: block; }
 .nav { display: flex; gap: 10px; margin-top: 6px; }
+.go { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 10px; background: #146C78; color: #FFF; font-weight: 700; text-decoration: none; }
+.go:hover { background: var(--ink); }
 .nav button, dialog button { height: 44px; padding: 0 18px; border: 0; border-radius: 8px; background: var(--ink); color: #FFF; font-weight: 700; cursor: pointer; }
 .none { padding: 40px 0; font-size: 18px; }
+.nav button { background: var(--pale); color: var(--ink); }
+.themes li a { display: inline-block; margin: 6px 6px 0 0; padding: 6px 14px; border-radius: 8px; background: var(--pale); color: var(--ink); font-weight: 600; text-decoration: none; }
+.themes li a:hover { background: var(--line); }
 footer { background: var(--pale); font-size: 15px; }
 footer .wrap { padding-top: 26px; padding-bottom: 34px; }
 dialog { border: 0; padding: 0; background: none; max-width: none; max-height: none; }

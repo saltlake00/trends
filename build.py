@@ -47,7 +47,7 @@ def main():
             if t.get("note"):
                 o.append(f'<p class="meta">{e(t["note"])}</p>')
             if t.get("post", {}).get("public"):
-                o.append(f'<p><a href="{e(t["post"]["url"])}" target="_top">블로그 글 읽기</a></p>')
+                o.append(f'<p><a class="go" href="{e(t["post"]["url"])}" target="_top">블로그 글 읽기<svg width="8" height="14" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>')
             o.append('<p class="meta">출처: ' + ", ".join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(n)}</a>' for n, u in t["src"]) + "</p></article>")
             out.append("".join(o))
         groups.append("\n".join(out) + "</section>")
