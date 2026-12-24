@@ -13,19 +13,23 @@ e = html.escape
 def main():
     d = json.loads((ROOT / "data/2027.json").read_text(encoding="utf-8"))
     bad, ids, names = [], {}, {}
-    groups, side, filters = [], [], ['<button type="button" data-g="" aria-pressed="true">전체</button>']
+    tiles, groups, filters = [], [], ['<button type="button" data-g="" aria-pressed="true">전체</button>']
     for gi, g in enumerate(d["groups"], 1):
         filters.append(f'<button type="button" data-g="{gi}" aria-pressed="false">{e(g["name"])}</button>')
-        side.append(f'<b>{e(g["name"])}</b>')
         out = [f'<section class="group" data-g="{gi}"><h2>{e(g["name"])}</h2>']
         for t in g["items"]:
             i = t["id"]
             ids[(i, "")], names[i] = i, t["name"]
-            side.append(f'<a href="#{i}">{e(t["name"])}</a>')
+            tl, c = t["tile"], t.get("cards")
+            if c:
+                cover = f'<img src="{c["dir"]}/01.png" alt="">'
+            else:
+                words = tl.get("words") or [a for a, _ in t["list"][:3]]
+                cover = "".join(f"<b>{e(w)}</b>" for w in words)
+            tiles.append(f'<li><a href="#{i}" data-g="{gi}"><span class="cover{" dark" if tl["dark"] else ""}" style="background:{tl["bg"]}">{cover}</span>{e(t["name"])}</a></li>')
             sw = f'<span class="sw" style="background:{t["swatch"]}"></span>' if t.get("swatch") else ""
             o = [f'<article class="item" id="{i}" data-head="{e(t["name"] + " " + t["sum"])}"><h3>{sw}{e(t["name"])}</h3>',
                  f'<div class="meta">{e(t["when"])}</div><p>{e(t["sum"])}</p>']
-            c = t.get("cards")
             if c:
                 im = []
                 for n in range(1, c["count"] + 1):
@@ -59,7 +63,7 @@ def main():
     n = len(names)
     page = (ROOT / "template.html").read_text(encoding="utf-8")
     for k, v in {"TITLE": e(d["title"]), "DESC": f"여러 기관이 발표한 2027년 트렌드 예측 {n}가지를 분야별로 모았습니다.",
-                 "FILTERS": "".join(filters), "COMMON": "".join(common), "SIDE": "".join(side),
+                 "FILTERS": "".join(filters), "COMMON": "".join(common), "TILES": "".join(tiles), 
                  "GROUPS": "\n".join(groups), "CHECKED": e(d["checked"])}.items():
         page = page.replace("{{" + k + "}}", v)
     if "{{" in page:

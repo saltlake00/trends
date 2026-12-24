@@ -105,6 +105,10 @@
      "post": {
       "url": "https://saltlake1.tistory.com/120",
       "public": false
+     },
+     "tile": {
+      "bg": "#85CED1",
+      "dark": false
      }
     },
     {
@@ -136,7 +140,14 @@
        "FashionUnited",
        "https://fashionunited.uk/news/fashion/wgsn-and-coloro-name-luminous-blue-colour-of-the-year-2027/2025042981347"
       ]
-     ]
+     ],
+     "tile": {
+      "bg": "#21409A",
+      "dark": true,
+      "words": [
+       "루미너스 블루"
+      ]
+     }
     },
     {
      "id": "canva",
@@ -170,7 +181,11 @@
        "SmartCompany",
        "https://www.smartcompany.com.au/marketing/perfect-is-out-canva-five-big-design-trends-for-2027/"
       ]
-     ]
+     ],
+     "tile": {
+      "bg": "#F3C9B5",
+      "dark": false
+     }
     }
    ]
   },
@@ -233,7 +248,11 @@
        "브릿지경제",
        "https://viva100.com/article/20261001500253"
       ]
-     ]
+     ],
+     "tile": {
+      "bg": "#F4DC8C",
+      "dark": false
+     }
     },
     {
      "id": "pinterest",
@@ -332,7 +351,11 @@
        "Pinterest",
        "https://business.pinterest.com/pinterest-predicts/"
       ]
-     ]
+     ],
+     "tile": {
+      "bg": "#EDBFCB",
+      "dark": false
+     }
     },
     {
      "id": "euromonitor",
@@ -366,7 +389,11 @@
        "Euromonitor",
        "https://www.euromonitor.com/newsroom/press-releases/november-2026/global-consumer-trends-2027"
       ]
-     ]
+     ],
+     "tile": {
+      "bg": "#BFD8B8",
+      "dark": false
+     }
     },
     {
      "id": "mintel",
@@ -392,7 +419,11 @@
        "Mintel",
        "https://www.mintel.com/insights/events/2027-global-consumer-predictions-emea/"
       ]
-     ]
+     ],
+     "tile": {
+      "bg": "#D5CBE8",
+      "dark": false
+     }
     },
     {
      "id": "wholefoods",
@@ -438,7 +469,11 @@
        "Whole Foods Market",
        "https://press.aboutamazon.com/2026/10/whole-foods-market-reveals-its-top-food-and-beverage-trend-predictions-for-2027"
       ]
-     ]
+     ],
+     "tile": {
+      "bg": "#CBDCA0",
+      "dark": false
+     }
     }
    ]
   },
@@ -497,7 +532,11 @@
        "CXOToday",
        "https://cxotoday.com/others/gartner-identifies-the-top-strategic-technology-trends-for-2027/"
       ]
-     ]
+     ],
+     "tile": {
+      "bg": "#2F4858",
+      "dark": true
+     }
     }
    ]
   }
