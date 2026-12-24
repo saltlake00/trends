@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 트렌드 모아보기</title>
+<meta name="description" content="여러 기관이 발표한 2027년 트렌드 예측 9가지를 분야별로 모았습니다.">
+<meta property="og:title" content="2027 트렌드 모아보기">
+<meta property="og:description" content="여러 기관이 발표한 2027년 트렌드 예측 9가지를 분야별로 모았습니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root { --ink: #0E3A40; --sub: #48666A; --line: #C9DEDF; --aqua: #85CED1; --pale: #E3F3F3; --link: #0B6670; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { margin: 0; background: #FFF; color: var(--ink); font: 16px/1.65 Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+a { color: var(--link); text-underline-offset: 3px; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid #21409A; outline-offset: 2px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+header { background: var(--aqua); }
+header .wrap { padding-top: 56px; padding-bottom: 40px; }
+h1 { font-size: clamp(34px, 5vw, 56px); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; }
+header p { margin-top: 12px; font-size: 18px; max-width: 640px; }
+.tools { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-top: 28px; }
+.tools input { width: min(360px, 100%); height: 48px; padding: 0 16px; border: 2px solid var(--ink); border-radius: 8px; background: #FFF; }
+.tools input::placeholder { color: var(--sub); }
+.filter { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.filter button { border: 0; background: none; padding: 8px 0; font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent; }
+.filter button[aria-pressed=true] { border-color: var(--ink); font-weight: 800; }
+.common { padding-top: 44px; padding-bottom: 12px; }
+h2 { font-size: 26px; font-weight: 800; line-height: 1.35; }
+.themes { list-style: none; margin-top: 16px; }
+.themes li { display: grid; grid-template-columns: 220px 1fr; gap: 4px 28px; padding: 14px 0; border-top: 1px solid var(--line); }
+.themes strong { font-size: 18px; }
+.themes a { display: inline-block; margin-right: 16px; font-weight: 600; }
+.main { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; padding-top: 28px; padding-bottom: 80px; }
+.side { position: sticky; top: 24px; align-self: start; font-size: 15px; }
+.side b { display: block; margin: 14px 0 2px; }
+.side b:first-child { margin-top: 0; }
+.side a { display: block; padding: 4px 0; color: var(--ink); text-decoration: none; }
+.side a:hover { text-decoration: underline; }
+.group { margin-bottom: 48px; }
+.item { padding: 26px 0 30px; border-bottom: 1px solid var(--line); }
+.item h3 { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 800; line-height: 1.4; }
+.sw { width: 34px; height: 34px; border-radius: 8px; flex: none; }
+.meta { font-size: 14px; color: var(--sub); }
+.item > p { margin-top: 6px; }
+.keys { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0 32px; margin: 14px 0 10px; }
+.keys li { padding: 7px 8px; margin: 0 -8px; font-size: 15px; line-height: 1.5; border-radius: 6px; scroll-margin: 120px; }
+.keys b { margin-right: 4px; }
+.hit { background: #FFF0A8; }
+.cards { position: relative; margin: 18px 0 14px; }
+.track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-bottom: 10px; }
+.track img { width: 270px; height: 360px; flex: none; scroll-snap-align: start; border: 1px solid var(--line); border-radius: 10px; cursor: zoom-in; display: block; }
+.nav { display: flex; gap: 10px; margin-top: 6px; }
+.nav button, dialog button { height: 44px; padding: 0 18px; border: 0; border-radius: 8px; background: var(--ink); color: #FFF; font-weight: 700; cursor: pointer; }
+.none { padding: 40px 0; font-size: 18px; }
+footer { background: var(--pale); font-size: 15px; }
+footer .wrap { padding-top: 26px; padding-bottom: 34px; }
+dialog { border: 0; padding: 0; background: none; max-width: none; max-height: none; }
+dialog::backdrop { background: rgba(6, 32, 36, .82); }
+dialog img { display: block; height: min(82vh, 122vw); aspect-ratio: 3 / 4; border-radius: 12px; }
+dialog div { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; color: #FFF; font-weight: 700; }
+[hidden] { display: none !important; }
+@media (max-width: 820px) {
+  .wrap { padding: 0 20px; }
+  header .wrap { padding-top: 40px; padding-bottom: 28px; }
+  .main { grid-template-columns: minmax(0, 1fr); }
+  .side { display: none; }
+  .themes li { grid-template-columns: 1fr; }
+  .keys { grid-template-columns: 1fr; }
+  .track img { width: 240px; height: 320px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>2027 트렌드 모아보기</h1>
+  <p>여러 기관이 발표한 2027년 트렌드 예측 9가지를 분야별로 모았습니다.</p>
+  <div class="tools">
+    <input id="q" type="search" placeholder="트렌드 이름이나 뜻으로 찾기" aria-label="트렌드 찾기">
+    <div class="filter" role="group" aria-label="분야"><button type="button" data-g="" aria-pressed="true">전체</button><button type="button" data-g="1" aria-pressed="false">색과 디자인</button><button type="button" data-g="2" aria-pressed="false">소비와 생활</button><button type="button" data-g="3" aria-pressed="false">기술</button></div>
+  </div>
+</div></header>
+<section class="wrap common" id="common"><h2>여러 예측에 함께 나온 것</h2><ul class="themes"><li><strong>물빛과 파랑</strong><div>팬톤은 옅은 청록, WGSN은 짙은 파랑을 골랐습니다.<br><a href="#pantone">팬톤 올해의 컬러</a><a href="#wgsn">WGSN × Coloro 올해의 색</a></div></li><li><strong>사람의 손길과 판단</strong><div>사람이 만든 흔적과 무엇을 고를지 아는 눈을 다룹니다.<br><a href="#canva-2">Slow Burn</a><a href="#trendkorea-8">휴먼엣지</a><a href="#trendkorea-10">안목자본</a></div></li><li><strong>AI를 쓰되 맡기지는 않기</strong><div>AI의 도움은 받되 결정과 권한은 관리하려는 흐름입니다.<br><a href="#euromonitor-2">Reluctant Reliance</a><a href="#gartner-6">AI Agent Identity</a></div></li><li><strong>실물과 기록</strong><div>실물을 간직하고 기록을 다시 꺼내 보는 일을 다룹니다.<br><a href="#pinterest-17">Hard Copy</a><a href="#canva-1">Archive Era</a><a href="#trendkorea-5">저장인류</a></div></li><li><strong>콩</strong><div>두 곳이 같은 재료를 꼽았습니다.<br><a href="#pinterest-18">BEANS</a><a href="#wholefoods-8">The Bean Boom</a></div></li></ul></section>
+<div class="wrap main"><nav class="side" aria-label="목차"><b>색과 디자인</b><a href="#pantone">팬톤 올해의 컬러</a><a href="#wgsn">WGSN × Coloro 올해의 색</a><a href="#canva">Canva 디자인 트렌드</a><b>소비와 생활</b><a href="#trendkorea">트렌드 코리아 2027</a><a href="#pinterest">핀터레스트 프레딕트</a><a href="#euromonitor">Euromonitor 세계 소비자 트렌드</a><a href="#mintel">Mintel 세계 소비자 예측</a><a href="#wholefoods">홀푸드 식품 트렌드</a><b>기술</b><a href="#gartner">Gartner 10대 전략 기술</a></nav><main><section class="group" data-g="1"><h2>색과 디자인</h2>
+<article class="item" id="pantone" data-head="팬톤 올해의 컬러 아쿠아 스플래시(14-4812). 파랑과 초록 사이의 옅은 물빛입니다."><h3><span class="sw" style="background:#85CED1"></span>팬톤 올해의 컬러</h3><div class="meta">2026년 12월 1일 발표</div><p>아쿠아 스플래시(14-4812). 파랑과 초록 사이의 옅은 물빛입니다.</p><div class="cards"><div class="track"><img src="cards/pantone-2027/01.png" width="270" height="360" loading="lazy" tabindex="0" alt="팬톤 2027 올해의 컬러 카드 1/8"><img src="cards/pantone-2027/02.png" width="270" height="360" loading="lazy" tabindex="0" alt="팬톤 2027 올해의 컬러 카드 2/8"><img src="cards/pantone-2027/03.png" width="270" height="360" loading="lazy" tabindex="0" alt="팬톤 2027 올해의 컬러 카드 3/8"><img src="cards/pantone-2027/04.png" width="270" height="360" loading="lazy" tabindex="0" alt="팬톤 2027 올해의 컬러 카드 4/8"><img src="cards/pantone-2027/05.png" width="270" height="360" loading="lazy" tabindex="0" alt="팬톤 2027 올해의 컬러 카드 5/8"><img src="cards/pantone-2027/06.png" width="270" height="360" loading="lazy" tabindex="0" alt="팬톤 2027 올해의 컬러 카드 6/8"><img src="cards/pantone-2027/07.png" width="270" height="360" loading="lazy" tabindex="0" alt="팬톤 2027 올해의 컬러 카드 7/8"><img src="cards/pantone-2027/08.png" width="270" height="360" loading="lazy" tabindex="0" alt="팬톤 2027 올해의 컬러 카드 8/8"></div><div class="nav"><button type="button" data-d="-1">이전 카드</button><button type="button" data-d="1">다음 카드</button></div></div><p class="meta">출처: <a href="https://fashionunited.com/news/fashion/what-is-pantones-color-of-the-year-2027-meet-aqua-splash/2026120176035">FashionUnited</a></p></article>
+<article class="item" id="wgsn" data-head="WGSN × Coloro 올해의 색 루미너스 블루(125-28-38). 2027년 봄여름 색 네 가지를 함께 발표했습니다."><h3><span class="sw" style="background:#21409A"></span>WGSN × Coloro 올해의 색</h3><div class="meta">2025년 4월 29일 보도</div><p>루미너스 블루(125-28-38). 2027년 봄여름 색 네 가지를 함께 발표했습니다.</p><ul class="keys"><li id="wgsn-1"><b>Energy Orange</b> 주황</li><li id="wgsn-2"><b>Meadowland Green</b> 초록</li><li id="wgsn-3"><b>Clay</b> 흙색</li><li id="wgsn-4"><b>Pop Pink</b> 분홍</li></ul><p class="meta">출처: <a href="https://fashionunited.uk/news/fashion/wgsn-and-coloro-name-luminous-blue-colour-of-the-year-2027/2025042981347">FashionUnited</a></p></article>
+<article class="item" id="canva" data-head="Canva 디자인 트렌드 손으로 만든 느낌, 복고, 상상력이 두드러지는 다섯 가지입니다."><h3>Canva 디자인 트렌드</h3><div class="meta">2026년 12월 7일 보도</div><p>손으로 만든 느낌, 복고, 상상력이 두드러지는 다섯 가지입니다.</p><ul class="keys"><li id="canva-1"><b>Archive Era</b> 옛 사진과 손편지를 디자인에 다시 쓰기</li><li id="canva-2"><b>Slow Burn</b> 붓자국과 손글씨처럼 손으로 만든 흔적</li><li id="canva-3"><b>Codebreaking</b> 복고풍 디지털 화면과 코드로 만든 체험</li><li id="canva-4"><b>Rebel by Design</b> 큰 글자와 콜라주로 미니멀리즘에서 벗어나기</li><li id="canva-5"><b>Wonderstruck</b> 몽환적인 풍경과 신화 속 존재</li></ul><p class="meta">출처: <a href="https://www.smartcompany.com.au/marketing/perfect-is-out-canva-five-big-design-trends-for-2027/">SmartCompany</a></p></article></section>
+<section class="group" data-g="2"><h2>소비와 생활</h2>
+<article class="item" id="trendkorea" data-head="트렌드 코리아 2027 국내 소비 흐름 열 가지입니다. 영문 머리글자를 이으면 ALPHA SHEEP이 됩니다."><h3>트렌드 코리아 2027</h3><div class="meta">2026년 9월 30일 출간</div><p>국내 소비 흐름 열 가지입니다. 영문 머리글자를 이으면 ALPHA SHEEP이 됩니다.</p><ul class="keys"><li id="trendkorea-1"><b>권태사회</b> 자극은 넘치는데 재미를 느끼기 어려운 사회</li><li id="trendkorea-2"><b>라이프 ROI</b> 시간과 관계까지 들인 만큼 얻는지 따지기</li><li id="trendkorea-3"><b>폼팩터 시프트</b> 제품의 형태를 바꿔 새 수요 만들기</li><li id="trendkorea-4"><b>해봄경제</b> 완벽한 준비보다 먼저 해 보기</li><li id="trendkorea-5"><b>저장인류</b> 정보와 경험을 쌓아 두고 쓰임을 찾기</li><li id="trendkorea-6"><b>바이브 워킹</b> 사람과 AI가 함께 일하도록 업무 흐름 바꾸기</li><li id="trendkorea-7"><b>리:텐션 전략</b> 새 고객보다 기존 고객 붙잡기</li><li id="trendkorea-8"><b>휴먼엣지</b> 사람의 과정과 판단으로 차이 만들기</li><li id="trendkorea-9"><b>하프시그널</b> 갱년기를 삶의 전환 신호로 받아들이기</li><li id="trendkorea-10"><b>안목자본</b> 무엇을 고를지 알아보는 눈</li></ul><p class="meta">출처: <a href="https://nocutnews.co.kr/news/6585165">노컷뉴스</a>, <a href="https://viva100.com/article/20261001500253">브릿지경제</a></p></article>
+<article class="item" id="pinterest" data-head="핀터레스트 프레딕트 핀터레스트 검색 데이터로 고른 스물한 가지입니다."><h3>핀터레스트 프레딕트</h3><div class="meta">2026년 12월 8일 보도</div><p>핀터레스트 검색 데이터로 고른 스물한 가지입니다.</p><ul class="keys"><li id="pinterest-1"><b>DetourCore</b> 가는 길을 즐기는 즉흥 자동차 여행</li><li id="pinterest-2"><b>Moss Boss</b> 이끼와 늪 분위기</li><li id="pinterest-3"><b>Hobby Hangs</b> 집에서 여는 취미 모임</li><li id="pinterest-4"><b>Extradressed</b> 2010년대 블로거처럼 과감하게 차려입기</li><li id="pinterest-5"><b>Back Story</b> 허리 뒤쪽을 꾸미는 장신구</li><li id="pinterest-6"><b>Tang It</b> 유자와 타마린드 같은 신맛</li><li id="pinterest-7"><b>Cyber Grime</b> 거칠고 미래적인 화장과 네일</li><li id="pinterest-8"><b>Elixir Era</b> 허브와 과일을 넣은 음료</li><li id="pinterest-9"><b>Swan Affair</b> 백조 장식을 쓴 파티</li><li id="pinterest-10"><b>Preppy Trekker</b> 등산복에 섞은 프레피 스타일</li><li id="pinterest-11"><b>Royalberry</b> 보라와 빨강의 조합</li><li id="pinterest-12"><b>Apprenticetrips</b> 목공처럼 기술을 배우러 가는 여행</li><li id="pinterest-13"><b>Plaidstruck</b> 머리와 네일까지 넓힌 체크무늬</li><li id="pinterest-14"><b>Room Service</b> 호텔처럼 꾸민 집</li><li id="pinterest-15"><b>Pixiedusted</b> 요정풍 반짝이 화장</li><li id="pinterest-16"><b>Wing Woman</b> 깃털과 새를 본뜬 스타일</li><li id="pinterest-17"><b>Hard Copy</b> 레코드와 잡지 같은 실물 매체</li><li id="pinterest-18"><b>BEANS</b> 일상 요리에 쓰는 콩</li><li id="pinterest-19"><b>Ancient Abodes</b> 오래된 돌과 벽의 질감을 살린 집</li><li id="pinterest-20"><b>Slumber Squads</b> 어른들의 파자마 파티</li><li id="pinterest-21"><b>Palazzo Pop</b> 베네치아풍 화려한 실내</li></ul><p class="meta">핀터레스트는 지난 7년 예측의 90%가 맞았다고 밝혔지만 외부에서 검증한 수치는 아닙니다.</p><p class="meta">출처: <a href="https://business.pinterest.com/pinterest-predicts/">Pinterest</a></p></article>
+<article class="item" id="euromonitor" data-head="Euromonitor 세계 소비자 트렌드 불확실한 시기에 소비자가 믿음과 통제를 찾는다는 다섯 가지입니다."><h3>Euromonitor 세계 소비자 트렌드</h3><div class="meta">2026년 11월 4일 발표</div><p>불확실한 시기에 소비자가 믿음과 통제를 찾는다는 다섯 가지입니다.</p><ul class="keys"><li id="euromonitor-1"><b>Shelf Assured</b> 믿을 수 있는 브랜드 고르기</li><li id="euromonitor-2"><b>Reluctant Reliance</b> AI를 쓰지만 결정은 맡기지 않기</li><li id="euromonitor-3"><b>Peer Powered</b> 광고보다 주변 사람의 추천</li><li id="euromonitor-4"><b>Mode-Switching</b> 자기계발과 휴식을 오가기</li><li id="euromonitor-5"><b>Future Tense</b> 먼 약속보다 지금 확실한 가치</li></ul><p class="meta">출처: <a href="https://www.euromonitor.com/newsroom/press-releases/november-2026/global-consumer-trends-2027">Euromonitor</a></p></article>
+<article class="item" id="mintel" data-head="Mintel 세계 소비자 예측 개별 제품에서 문제를 해결하는 묶음으로 관심이 옮겨 간다는 예측입니다."><h3>Mintel 세계 소비자 예측</h3><div class="meta">2026년 발표</div><p>개별 제품에서 문제를 해결하는 묶음으로 관심이 옮겨 간다는 예측입니다.</p><ul class="keys"><li id="mintel-1"><b>Products to Systems</b> 제품 하나보다 함께 쓰는 체계</li><li id="mintel-2"><b>Authority Shifts</b> 누구를 믿는지가 바뀜</li><li id="mintel-3"><b>The Relevance Reset</b> 소비자를 나누는 기준을 다시 보기</li></ul><p class="meta">출처: <a href="https://www.mintel.com/insights/events/2027-global-consumer-predictions-emea/">Mintel</a></p></article>
+<article class="item" id="wholefoods" data-head="홀푸드 식품 트렌드 미국 식료품점 홀푸드 마켓이 꼽은 여덟 가지입니다."><h3>홀푸드 식품 트렌드</h3><div class="meta">2026년 10월 14일 발표</div><p>미국 식료품점 홀푸드 마켓이 꼽은 여덟 가지입니다.</p><ul class="keys"><li id="wholefoods-1"><b>Terroir&#x27;s New Territory</b> 산지의 맛</li><li id="wholefoods-2"><b>Beautrition</b> 피부를 위해 먹는 음식</li><li id="wholefoods-3"><b>The Yōshoku Effect</b> 돈가스와 오므라이스 같은 일본식 양식</li><li id="wholefoods-4"><b>Dish Reinvention</b> 익숙한 요리를 새 형태로</li><li id="wholefoods-5"><b>Ingredient Minimalism</b> 짧은 성분표</li><li id="wholefoods-6"><b>Bitter Done Better</b> 쓴맛과 허브 맛</li><li id="wholefoods-7"><b>Zero Waste 2.0</b> 생활 전반의 자원 순환</li><li id="wholefoods-8"><b>The Bean Boom</b> 주요리가 된 콩</li></ul><p class="meta">출처: <a href="https://press.aboutamazon.com/2026/10/whole-foods-market-reveals-its-top-food-and-beverage-trend-predictions-for-2027">Whole Foods Market</a></p></article></section>
+<section class="group" data-g="3"><h2>기술</h2>
+<article class="item" id="gartner" data-head="Gartner 10대 전략 기술 기업이 살펴볼 기술 열 가지입니다."><h3>Gartner 10대 전략 기술</h3><div class="meta">2026년 10월 20일 발표</div><p>기업이 살펴볼 기술 열 가지입니다.</p><ul class="keys"><li id="gartner-1"><b>Large Quantitative Models</b> 숫자 데이터를 다루는 대형 모델</li><li id="gartner-2"><b>Speech Reasoning Models</b> 음성을 바로 이해하고 추론하는 모델</li><li id="gartner-3"><b>World Models</b> 행동의 결과를 미리 시험해 보는 모델</li><li id="gartner-4"><b>AI Context Platforms</b> AI에 업무 맥락을 대 주는 플랫폼</li><li id="gartner-5"><b>Agent Coding Harness</b> 코딩 에이전트의 작업을 관리하는 틀</li><li id="gartner-6"><b>AI Agent Identity</b> AI 에이전트의 신원과 권한 관리</li><li id="gartner-7"><b>Autonomous Exposure Remediation</b> 보안 약점을 자동으로 찾아 고치기</li><li id="gartner-8"><b>Sovereign Tech</b> 특정 회사나 나라에 매이지 않는 기술</li><li id="gartner-9"><b>Disposable Applications</b> 쓰고 버리는 업무용 앱</li><li id="gartner-10"><b>Wetware as a Service</b> 생물 조직을 이용한 원격 연산</li></ul><p class="meta">출처: <a href="https://cxotoday.com/others/gartner-identifies-the-top-strategic-technology-trends-for-2027/">CXOToday</a></p></article></section><p class="none" id="none" hidden>찾는 말이 들어간 트렌드가 없습니다.</p></main></div>
+<footer><div class="wrap">2026년 12월 24일에 확인한 내용입니다. 뜻은 각 발표와 보도를 읽고 짧게 풀어 썼습니다. 화면의 색은 근삿값입니다.</div></footer>
+<dialog id="big"><img alt=""><div><button type="button" data-d="-1">이전</button><span></span><button type="button" data-d="1">다음</button></div></dialog>
+<script>
+(function () {
+  var $ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var q = document.getElementById('q'), group = '';
+  function show() {
+    var w = q.value.trim().toLowerCase(), any = false;
+    $('.group').forEach(function (g) {
+      var seen = false;
+      $('.item', g).forEach(function (it) {
+        var head = it.dataset.head.toLowerCase().indexOf(w) >= 0, hits = 0;
+        $('.keys li', it).forEach(function (li) {
+          var m = !w || li.textContent.toLowerCase().indexOf(w) >= 0;
+          if (m) hits++; li.hidden = !m && !head;
+        });
+        it.hidden = (group && g.dataset.g !== group) || (w && !head && !hits); if (!it.hidden) seen = true;
+      });
+      g.hidden = !seen; any = any || seen;
+    });
+    document.getElementById('common').hidden = !!(w || group);
+    document.getElementById('none').hidden = any;
+  }
+  q.addEventListener('input', show);
+  $('.filter button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      group = b.dataset.g; $('.filter button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); show();
+    });
+  });
+  $('.side a').forEach(function (a) { a.addEventListener('click', function () { q.value = ''; $('.filter button')[0].click(); }); });
+  $('.themes a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      $('.hit').forEach(function (x) { x.classList.remove('hit'); });
+      var t = document.getElementById(a.hash.slice(1)); if (t && t.tagName === 'LI') t.classList.add('hit');
+    });
+  });
+  var big = document.getElementById('big'), set = [], at = 0;
+  function paint() { big.querySelector('img').src = set[at].src; big.querySelector('img').alt = set[at].alt; big.querySelector('span').textContent = (at + 1) + ' / ' + set.length; }
+  function move(d) { at = (at + d + set.length) % set.length; paint(); }
+  $('.cards').forEach(function (c) {
+    var tr = c.querySelector('.track'), im = $('img', c);
+    $('.nav button', c).forEach(function (b) { b.addEventListener('click', function () { tr.scrollBy({ left: +b.dataset.d * (im[0].offsetWidth + 14), behavior: 'smooth' }); }); });
+    im.forEach(function (x, i) {
+      function open() { set = im; at = i; paint(); big.showModal(); }
+      x.addEventListener('click', open);
+      x.addEventListener('keydown', function (e) { if (e.key === 'Enter') open(); });
+    });
+  });
+  $('button', big).forEach(function (b) { b.addEventListener('click', function () { move(+b.dataset.d); }); });
+  big.addEventListener('click', function (e) { if (e.target === big) big.close(); });
+  big.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') move(-1); if (e.key === 'ArrowRight') move(1); });
+})();
+</script>
+</body>
+</html>
